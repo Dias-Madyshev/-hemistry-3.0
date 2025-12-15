@@ -1,0 +1,860 @@
+/* Химиялық есептер калькуляторы стильдері */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+  font-size: 16px; /* Базовый размер для rem расчетов */
+}
+
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+  padding: 0 10px;
+}
+
+.app-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+.app-subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  opacity: 0.9;
+  line-height: 1.3;
+}
+
+/* Навигация */
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  padding: 0 10px;
+}
+
+.nav-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  min-width: 120px;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-button.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Калькулятор секциясы */
+.calculator-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.calculator-section h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* Енгізу тобы */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  line-height: 1.3;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  background: white;
+  min-height: 44px; /* Минимальная высота для мобильных */
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.equation-input {
+  font-family: 'Courier New', monospace !important;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem) !important;
+  line-height: 1.4 !important;
+  resize: vertical;
+  min-height: 50px;
+}
+
+/* Көлем енгізу тобы */
+.volume-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.volume-input-group input {
+  flex: 1;
+}
+
+.unit-select {
+  flex: 0 0 80px;
+}
+
+/* Қосылыс енгізу */
+.compound-select,
+.compound-input {
+  margin-bottom: 10px;
+}
+
+/* Масса енгізу тобы */
+.mass-input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.mass-input-group label {
+  margin-bottom: 8px;
+}
+
+.molar-mass {
+  color: #666;
+  font-weight: normal;
+  font-size: 0.9rem;
+}
+
+/* Реагенттер секциясы */
+.reactants-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+.reactants-section h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Батырма тобы */
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.calculate-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  min-height: 48px;
+  min-width: 120px;
+  flex: 1;
+  max-width: 300px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.calculate-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.calculate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.example-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 40px;
+  min-width: 100px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.example-button:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.copy-button {
+  background: #17a2b8;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 36px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.copy-button:hover {
+  background: #138496;
+  transform: translateY(-1px);
+}
+
+/* Қате хабарлама */
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  border-left: 4px solid #dc3545;
+}
+
+/* Нәтиже секциясы */
+.result-section {
+  margin-top: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  border: 2px solid #dee2e6;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.result-header h3 {
+  color: #333;
+  margin: 0;
+}
+
+.result-summary {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.result-item {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.result-item strong {
+  color: #667eea;
+}
+
+/* Есептеу деталдары */
+.calculations-detail {
+  margin-top: 25px;
+}
+
+.calculations-detail h4 {
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 5px;
+}
+
+.calculation-step {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.step-description {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.step-formula {
+  font-family: 'Courier New', monospace;
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 5px;
+  margin: 5px 0;
+  color: #495057;
+}
+
+.step-calculation {
+  color: #666;
+  margin: 5px 0;
+  font-family: 'Courier New', monospace;
+}
+
+.step-result {
+  font-weight: 600;
+  color: #28a745;
+  margin-top: 5px;
+  font-size: 1.05rem;
+}
+
+/* Қосылыстар кестесі */
+.compound-table {
+  margin-top: 25px;
+}
+
+.compound-table h4 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.compound-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.compound-table th,
+.compound-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.compound-table th {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.compound-table tr:hover {
+  background: #f8f9fa;
+}
+
+/* Формулалар секциясы */
+.formulas-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+}
+
+.formulas-section h4 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.formula-item {
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.formula-item strong {
+  color: #28a745;
+}
+
+/* Ақпарат секциясы */
+.info-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: #e3f2fd;
+  border-radius: 10px;
+  border-left: 4px solid #2196f3;
+}
+
+.info-section h4 {
+  color: #1976d2;
+  margin-bottom: 15px;
+}
+
+.info-section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.info-section li {
+  margin-bottom: 10px;
+  color: #424242;
+  padding-left: 20px;
+  position: relative;
+}
+
+.info-section li::before {
+  content: '📌';
+  position: absolute;
+  left: 0;
+}
+
+.info-section li strong {
+  color: #1976d2;
+}
+
+/* Респонсивті дизайн */
+
+/* Планшет және кіші экрандар */
+@media (max-width: 1024px) {
+  .App {
+    max-width: 95%;
+    padding: 15px 10px;
+  }
+  
+  .navigation {
+    gap: 15px;
+  }
+  
+  .nav-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+  
+  .calculator-section {
+    padding: 25px 20px;
+  }
+  
+  .app-title {
+    font-size: 2.2rem;
+  }
+  
+  .compound-table table {
+    font-size: 0.9rem;
+  }
+  
+  .compound-table th,
+  .compound-table td {
+    padding: 10px 8px;
+  }
+}
+
+/* Орташа мобильді құрылғылар */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px;
+  }
+
+  .app-title {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+  
+  .app-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .navigation {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .nav-button {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  .calculator-section {
+    padding: 20px 15px;
+    margin: 0 auto;
+  }
+  
+  .calculator-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .calculate-button {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  .volume-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .unit-select {
+    flex: 1;
+  }
+
+  .result-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .result-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .result-item {
+    padding: 12px;
+  }
+
+  .compound-table {
+    overflow-x: auto;
+    margin: 0 -15px;
+    padding: 0 15px;
+  }
+
+  .compound-table table {
+    min-width: 500px;
+    font-size: 0.85rem;
+  }
+  
+  .compound-table th,
+  .compound-table td {
+    padding: 8px 6px;
+  }
+  
+  .mass-input-group {
+    padding: 12px;
+  }
+  
+  .calculation-step {
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .step-formula {
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
+  
+  .reactants-section {
+    padding: 15px;
+    margin: 15px 0;
+  }
+  
+  .formulas-section,
+  .info-section {
+    padding: 15px;
+    margin-top: 20px;
+  }
+}
+
+/* Кіші мобильді құрылғылар */
+@media (max-width: 480px) {
+  .App {
+    padding: 8px 5px;
+  }
+  
+  .app-title {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+
+  .app-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .app-header {
+    margin-bottom: 20px;
+  }
+
+  .navigation {
+    margin-bottom: 15px;
+  }
+  
+  .nav-button {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+  }
+
+  .calculator-section {
+    padding: 15px 10px;
+    border-radius: 15px;
+  }
+  
+  .calculator-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-group label {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  
+  .input-group input,
+  .input-group select {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+  
+  .equation-input {
+    font-size: 0.9rem !important;
+  }
+  
+  .calculate-button {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-radius: 20px;
+  }
+  
+  .example-button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    border-radius: 15px;
+  }
+  
+  .copy-button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+  }
+  
+  .result-section {
+    padding: 15px 10px;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+  
+  .result-item {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .calculation-step {
+    padding: 10px;
+    margin-bottom: 6px;
+  }
+  
+  .step-description {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  
+  .step-formula {
+    padding: 5px 6px;
+    font-size: 0.8rem;
+    margin: 3px 0;
+  }
+  
+  .step-calculation {
+    font-size: 0.8rem;
+  }
+  
+  .step-result {
+    font-size: 0.95rem;
+  }
+  
+  .compound-table table {
+    font-size: 0.75rem;
+    min-width: 400px;
+  }
+  
+  .compound-table th,
+  .compound-table td {
+    padding: 6px 4px;
+  }
+  
+  .mass-input-group {
+    padding: 10px;
+  }
+  
+  .reactants-section {
+    padding: 12px;
+    margin: 12px 0;
+  }
+  
+  .formulas-section,
+  .info-section {
+    padding: 12px;
+    margin-top: 15px;
+  }
+  
+  .formulas-section h4,
+  .info-section h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  
+  .formula-item {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  
+  .info-section li {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+}
+
+/* Өте кіші экрандар */
+@media (max-width: 360px) {
+  .app-title {
+    font-size: 1.2rem;
+  }
+  
+  .app-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .calculator-section h2 {
+    font-size: 1.1rem;
+  }
+  
+  .nav-button {
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+  
+  .input-group input,
+  .input-group select {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .calculate-button {
+    font-size: 0.9rem;
+    padding: 10px 14px;
+  }
+  
+  .compound-table table {
+    min-width: 350px;
+    font-size: 0.7rem;
+  }
+  
+  .step-formula,
+  .step-calculation {
+    font-size: 0.75rem;
+  }
+}
+
+/* Альбомная ориентация на мобильных */
+@media (max-width: 768px) and (orientation: landscape) {
+  .App {
+    padding: 8px;
+  }
+  
+  .app-header {
+    margin-bottom: 15px;
+  }
+  
+  .app-title {
+    font-size: 1.6rem;
+  }
+  
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  
+  .nav-button {
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+  }
+  
+  .calculator-section {
+    padding: 15px 12px;
+  }
+  
+  .result-summary {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* Доступность для слабовидящих */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
